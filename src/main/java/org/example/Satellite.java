@@ -8,9 +8,9 @@ public abstract class Satellite {
 
     // Конструктор абстрактного класса Satellite принимает название и уровень заряда спутника
     public Satellite(String name, double batteryLevel) {
-        this.name           = name;
-        this.batteryLevel   = Math.max(0.0, Math.min(1.0, batteryLevel));
-        this.isActive       = false;
+        this.name         = name;
+        this.batteryLevel = Math.max(0.0, Math.min(1.0, batteryLevel));
+        this.isActive     = false;
         System.out.println("Создан спутник: " + name + " (заряд: " + (int)(batteryLevel * 100) + "%)");
     }
 
