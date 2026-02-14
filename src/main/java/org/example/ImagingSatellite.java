@@ -24,7 +24,7 @@ public class ImagingSatellite extends Satellite {
 
     // Метод takePhoto делает снимок территории
     private void takePhoto() {
-        if (!isActive) {
+        if (state.isActive()) {
             photosTaken++;
             System.out.println(name + ": Снимок #" + photosTaken + " сделан!");
         }
@@ -33,10 +33,10 @@ public class ImagingSatellite extends Satellite {
     // Метод performMission выполняет миссию спутника, а именно производит съемку территории
     @Override
     public void performMission() {
-        if (isActive) {
+        if (state.isActive()) {
             System.out.println(name + ": Съемка территории с разрешением " + resolution + " м/пиксель");
             takePhoto();
-            consumeBattery(0.08);
+            energy.consume(0.08);
         } else {
             System.out.println("❌ " + name + ": Не может выполнить съемку - не активен");
         }
@@ -49,8 +49,8 @@ public class ImagingSatellite extends Satellite {
                 "resolution=" + resolution +
                 ", photosTaken=" + photosTaken +
                 ", name=" + name + '\'' +
-                ", isActive=" + isActive +
-                ", batteryLevel=" + batteryLevel +
+                ", isActive=" + state +
+                ", batteryLevel=" + energy +
                 '}';
     }
 }
