@@ -23,10 +23,10 @@ public class CommunicationSatellite extends Satellite {
     // Метод performMission выполняет миссию спутника, а именно передает данные
     @Override
     public void performMission() {
-        if (isActive) {
+        if (state.isActive()) {
             System.out.println(name + ": Передача данных со скоростью " + bandwidth + " Мбит/с");
             sendData(bandwidth);
-            consumeBattery(0.05);
+            energy.consume(0.05);
         } else {
             System.out.println("❌ " + name + ": Не может выполнить миссию - не активен");
         }
@@ -38,8 +38,8 @@ public class CommunicationSatellite extends Satellite {
         return "ImagingSatellite{" +
                 "bandwidth=" + bandwidth +
                 ", name=" + name + '\'' +
-                ", isActive=" + isActive +
-                ", batteryLevel=" + batteryLevel +
+                ", isActive=" + state +
+                ", batteryLevel=" + energy +
                 '}';
     }
 }
