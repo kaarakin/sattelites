@@ -1,10 +1,12 @@
 package org.example.repository;
 
 import org.example.SatelliteConstellation;
+import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Service
 public class ConstellationRepository {
     private final Map<String, SatelliteConstellation> constellations = new HashMap<>();
 

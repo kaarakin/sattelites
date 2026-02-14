@@ -3,7 +3,9 @@ package org.example.services;
 import org.example.Satellite;
 import org.example.SatelliteConstellation;
 import org.example.repository.ConstellationRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class SpaceOperationCenterService {
     private final ConstellationRepository repository;
 

@@ -1,9 +1,23 @@
 package org.example;
 
+import org.example.repository.ConstellationRepository;
+import org.example.services.SpaceOperationCenterService;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.stereotype.Service;
+
+@SpringBootApplication
 public class Main {
     public static void main(String[] args) {
         System.out.println("ЗАПУСК СИСТЕМЫ УПРАВЛЕНИЯ СПУТНИКОВОЙ ГРУППИРОВКОЙ");
         System.out.println("=".repeat(60));
+
+        ConfigurableApplicationContext context = SpringApplication.run(Main.class, args);
+
+        ConstellationRepository constellationRepository = context.getBean(ConstellationRepository.class);
+        SpaceOperationCenterService operationCenter = context.getBean(SpaceOperationCenterService.class);
 
         System.out.println("СОЗДАНИЕ СПЕЦИАЛИЗИРОВАННЫХ СПУТНИКОВ");
         System.out.println("=".repeat(45));
@@ -19,39 +33,31 @@ public class Main {
         System.out.println("=".repeat(45));
 
         // Создание группировки
-        SatelliteConstellation constellation = new SatelliteConstellation("RU Basic");
+        operationCenter.createAndSaveConstellation("Орбита-1");
+        operationCenter.createAndSaveConstellation("Орбита-2");
         System.out.println("=".repeat(45));
 
-        // Добавление спутников в группировку спутников
-        System.out.println("ФОРМИРОВАНИЕ ГРУППИРОВКИ");
-        System.out.println("=".repeat(35));
+        // Добавление спутников в группировки спутников
+        System.out.println("\n ДОБАВЛЕНИЕ СПУТНИКОВ:");
 
-        constellation.addSattelite(comSat1);
-        constellation.addSattelite(comSat2);
-        constellation.addSattelite(imgSat1);
-        constellation.addSattelite(imgSat2);
-        constellation.addSattelite(imgSat3);
+        operationCenter.addSatelliteToConstellation("Орбита-1", comSat1);
+        operationCenter.addSatelliteToConstellation("Орбита-1", imgSat1);
+        operationCenter.addSatelliteToConstellation("Орбита-1", imgSat2);
 
+        operationCenter.addSatelliteToConstellation("Орбита-2", comSat2);
+        operationCenter.addSatelliteToConstellation("Орбита-2", imgSat3);
         System.out.println("=".repeat(35));
 
         // Вывод начального состояния спутников группировки
-        System.out.println(constellation.getSatellites());
-        System.out.println("=".repeat(35));
+        operationCenter.showConstellationStatus("Орбита-1");
+        operationCenter.showConstellationStatus("Орбита-2");
 
         // Активация спутников
-        System.out.println("АКТИВАЦИЯ СПУТНИКОВ");
-        System.out.println("=".repeat(25));
+        operationCenter.activateAllSatellites("Орбита-1");
+        operationCenter.executeConstellationMission("Орбита-1");
+        operationCenter.showConstellationStatus("Орбита-1");
 
-        comSat1.activate();
-        comSat2.activate();
-        imgSat1.activate();
-        imgSat2.activate();
-        imgSat3.activate();
+        System.out.println(constellationRepository.getAllConstellations().toString());
 
-        // Выполнение миссий спутников группировки
-        constellation.executeAllMissions();
-
-        // Вывод состояния спутников группировки после выполнения миссий
-        System.out.println(constellation.getSatellites());
     }
 }
