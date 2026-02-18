@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Map;
 
@@ -14,13 +16,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
+@SpringBootTest
 @DisplayName("Тест выполнения репозитория")
 class ConstellationRepositoryUnitTest {
     private static final String CONSTELLATION_1 = "testConstellation1";
     private static final String CONSTELLATION_2 = "testConstellation2";
 
-    @Mock
+    @Autowired
     private ConstellationRepository repository;
 
     @Test
@@ -33,10 +35,8 @@ class ConstellationRepositoryUnitTest {
                 CONSTELLATION_2, constellation2
         );
 
-        when(repository.containsConstellation(CONSTELLATION_1)).thenReturn(true);
-        when(repository.containsConstellation(CONSTELLATION_2)).thenReturn(true);
-
-        when(repository.getAllConstellations()).thenReturn(constellations);
+        repository.addConstellation(constellation1);
+        repository.addConstellation(constellation2);
 
         assertTrue(repository.containsConstellation(CONSTELLATION_1));
         assertTrue(repository.containsConstellation(CONSTELLATION_2));
