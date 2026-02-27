@@ -1,4 +1,4 @@
-package org.example;
+package org.example.domains;
 
 // EnergySystem представляет класс системы управления энергией
 public class EnergySystem {

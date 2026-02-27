@@ -1,4 +1,4 @@
-package org.example;
+package org.example.domains;
 
 // Класс CommunicationSatellite соответствует спутнику связи
 public class CommunicationSatellite extends Satellite {

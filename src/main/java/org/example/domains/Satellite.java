@@ -1,4 +1,4 @@
-package org.example;
+package org.example.domains;
 
 // Абстрактный класс Satellite предоставляет абстракцию спутника
 public abstract class Satellite {
