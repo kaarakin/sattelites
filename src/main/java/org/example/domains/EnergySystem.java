@@ -1,31 +1,34 @@
 package org.example.domains;
 
+import lombok.Builder;
+
 // EnergySystem представляет класс системы управления энергией
+@Builder
 public class EnergySystem {
     private double batteryLevel;
-    private static final double LOW_BATTERY_THRESHOLD = 0.2;
-    private static final double MAX_BATTERY = 1.0;
-    private static final double MIN_BATTERY = 0.0;
+    private double lowBatteryThreshold;
+    private double maxBattery;
+    private double minBattery;
 
-    public EnergySystem(double initialBattery) {
-        this.batteryLevel = Math.max(MIN_BATTERY, Math.min(MAX_BATTERY, initialBattery));
-    }
+//    public EnergySystem(double initialBattery) {
+//        this.batteryLevel = Math.max(MIN_BATTERY, Math.min(MAX_BATTERY, initialBattery));
+//    }
 
     public double getBatteryLevel() {
         return batteryLevel;
     }
 
     public boolean consume(double amount) {
-        if (amount <= 0 || batteryLevel <= MIN_BATTERY) {
+        if (amount <= 0 || batteryLevel <= minBattery) {
             return false;
         }
 
-        batteryLevel = Math.max(MIN_BATTERY, batteryLevel - amount);
+        batteryLevel = Math.max(minBattery, batteryLevel - amount);
         return true;
     }
 
     public boolean hasSufficientPower() {
-        return batteryLevel > LOW_BATTERY_THRESHOLD;
+        return batteryLevel > lowBatteryThreshold;
     }
 
     @Override

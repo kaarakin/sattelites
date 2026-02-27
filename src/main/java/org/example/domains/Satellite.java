@@ -1,5 +1,7 @@
 package org.example.domains;
 
+import org.example.constants.EnergySystemConstants;
+
 // Абстрактный класс Satellite предоставляет абстракцию спутника
 public abstract class Satellite {
     protected String    name;
@@ -9,7 +11,12 @@ public abstract class Satellite {
     // Конструктор абстрактного класса Satellite принимает название и уровень заряда спутника
     public Satellite(String name, double batteryLevel) {
         this.name       = name;
-        this.energy     = new EnergySystem(batteryLevel);
+        this.energy     = EnergySystem.builder()
+                .batteryLevel(batteryLevel)
+                .lowBatteryThreshold(EnergySystemConstants.LOW_BATTERY_THRESHOLD)
+                .maxBattery(EnergySystemConstants.MAX_BATTERY)
+                .minBattery(EnergySystemConstants.MIN_BATTERY)
+                .build();
         this.state      = new SatelliteState();
         System.out.println("Создан спутник: " + name + " (заряд" + (int)(getEnergy().getBatteryLevel() * 100) + "%)");
     }
