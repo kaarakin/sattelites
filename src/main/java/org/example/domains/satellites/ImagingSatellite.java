@@ -1,4 +1,4 @@
-package org.example.domains;
+package org.example.domains.satellites;
 
 // Класс ImagingSatellite соответствует спутнику дистанционного зондирования Земли (ДЗЗ)
 public class ImagingSatellite extends Satellite {

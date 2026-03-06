@@ -1,7 +1,7 @@
 package org.example.services;
 
-import org.example.domains.Satellite;
-import org.example.domains.SatelliteConstellation;
+import org.example.domains.satellites.Satellite;
+import org.example.domains.satellites.SatelliteConstellation;
 import org.example.repository.ConstellationRepository;
 import org.springframework.stereotype.Service;
 

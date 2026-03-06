@@ -1,8 +1,6 @@
 package org.example;
 
-import org.example.domains.CommunicationSatellite;
-import org.example.domains.ImagingSatellite;
-import org.example.domains.Satellite;
+import org.example.domains.satellites.Satellite;
 import org.example.factory.SatelliteFactory;
 import org.example.factory.impl.CommunicationSatelliteFactory;
 import org.example.factory.impl.ImagingSatelliteFactory;

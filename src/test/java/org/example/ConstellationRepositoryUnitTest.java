@@ -1,6 +1,6 @@
 package org.example;
 
-import org.example.domains.SatelliteConstellation;
+import org.example.domains.satellites.SatelliteConstellation;
 import org.example.repository.ConstellationRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

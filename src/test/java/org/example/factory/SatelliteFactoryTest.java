@@ -1,12 +1,11 @@
 package org.example.factory;
 
-import org.example.domains.CommunicationSatellite;
-import org.example.domains.ImagingSatellite;
-import org.example.domains.Satellite;
+import org.example.domains.satellites.CommunicationSatellite;
+import org.example.domains.satellites.ImagingSatellite;
+import org.example.domains.satellites.Satellite;
 import org.example.factory.impl.CommunicationSatelliteFactory;
 import org.example.factory.impl.ImagingSatelliteFactory;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
