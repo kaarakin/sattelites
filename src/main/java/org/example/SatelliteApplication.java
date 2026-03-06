@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.domains.satellites.CommunicationSatelliteParam;
+import org.example.domains.satellites.ImagingSatelliteParam;
 import org.example.domains.satellites.Satellite;
 import org.example.factory.SatelliteFactory;
 import org.example.factory.impl.CommunicationSatelliteFactory;
@@ -29,15 +31,23 @@ public class SatelliteApplication {
         System.out.println("=".repeat(45));
 
         // Создание спутников связи
-        Satellite comSat1 = communicationFactory.createSatelliteWithParameter
-                ("Связь-1", 0.85, 100.0);
-        Satellite comSat2 = communicationFactory.createSatelliteWithParameter
-                ("Связь-2", 0.75, 1000);
+        Satellite comSat1 = communicationFactory.createSatelliteWithParameter(
+                new CommunicationSatelliteParam("Связь-1", 0.85, 100.0)
+        );
+        Satellite comSat2 = communicationFactory.createSatelliteWithParameter(
+                new CommunicationSatelliteParam("Связь-2", 0.75, 1000)
+        );
 
         // Создание спутников дистанционного зондирования Земли
-        Satellite imgSat1 = imagingFactory.createSatelliteWithParameter("ДЗЗ-1", 0.92, 2.5);
-        Satellite imgSat2 = imagingFactory.createSatelliteWithParameter("ДЗЗ-2", 0.45, 1.0);
-        Satellite imgSat3 = imagingFactory.createSatelliteWithParameter("ДЗЗ-3", 0.15, 0.5);
+        Satellite imgSat1 = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam("ДЗЗ-1", 0.92, 2.5)
+        );
+        Satellite imgSat2 = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam("ДЗЗ-2", 0.45, 1.0)
+        );
+        Satellite imgSat3 = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam("ДЗЗ-3", 0.15, 0.5)
+        );
 
         System.out.println("=".repeat(45));
 

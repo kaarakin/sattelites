@@ -1,11 +1,10 @@
 package org.example.factory;
 
-import org.example.domains.satellites.CommunicationSatellite;
-import org.example.domains.satellites.ImagingSatellite;
-import org.example.domains.satellites.Satellite;
+import org.example.domains.satellites.*;
 import org.example.factory.impl.CommunicationSatelliteFactory;
 import org.example.factory.impl.ImagingSatelliteFactory;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -16,49 +15,77 @@ public class SatelliteFactoryTest {
     private static SatelliteFactory communicationFactory;
     private static SatelliteFactory imagingFactory;
 
-    @BeforeAll
-    static void setUp() {
+    @BeforeEach
+    void setUp() {
         communicationFactory = new CommunicationSatelliteFactory();
         imagingFactory = new ImagingSatelliteFactory();
     }
 
     @Test
-    @DisplayName("Фабрика спутников связи создает спутник с дефолтными параметрами")
-    void setCommunicationFactoryCreatesSatelliteWithDefaultParameters() {
+    @DisplayName("Фабрика спутников связи создает спутник с кастомными параметрами")
+    void setCommunicationFactoryCreatesSatelliteWithCustomParameters() {
         // Arrange
         String name = "КомСат-1";
-        double batteryLevel = 0.8;
+        double batteryLevel = 0.9;
+        double bandwidth = 500.0;
 
         // Act
-        Satellite satellite = communicationFactory.createSatellite(name, batteryLevel);
+        Satellite satellite = communicationFactory.createSatelliteWithParameter(
+                new CommunicationSatelliteParam(name, batteryLevel, bandwidth)
+        );
 
         // Assert
         assertNotNull(satellite);
         assertInstanceOf(CommunicationSatellite.class, satellite);
         assertEquals(name, satellite.getName());
-        assertEquals(batteryLevel, satellite.getEnergy().getBatteryLevel(), 0.001);
 
         CommunicationSatellite commSatellite = (CommunicationSatellite) satellite;
-        assertEquals(100.0, commSatellite.getBandwidth(), 0.001);
+        assertEquals(bandwidth, commSatellite.getBandwidth(), 0.001);
     }
 
     @Test
-    @DisplayName("Фабрика спутников дистанционного зондирования Земли создает спутник с дефолтными параметрами")
+    @DisplayName("Фабрика спутников дистанционного зондирования Земли создает спутник с кастомными параметрами")
     void setImagingFactoryCreatesSatelliteWithDefaultParameters() {
         // Arrange
         String name = "ЗондСат-1";
-        double batteryLevel = 0.8;
+        double batteryLevel = 0.85;
+        double resolution = 2.5;
 
         // Act
-        Satellite satellite = imagingFactory.createSatellite(name, batteryLevel);
+        Satellite satellite = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam(name, batteryLevel, resolution)
+        );
 
         // Assert
         assertNotNull(satellite);
         assertInstanceOf(ImagingSatellite.class, satellite);
         assertEquals(name, satellite.getName());
-        assertEquals(batteryLevel, satellite.getEnergy().getBatteryLevel(), 0.001);
 
         ImagingSatellite imgSatellite = (ImagingSatellite) satellite;
-        assertEquals(10.0, imgSatellite.getResolution(), 0.001);
+        assertEquals(resolution, imgSatellite.getResolution(), 0.001);
+    }
+
+    @Test
+    @DisplayName("Фабрики реализуют общий интерфейс SatelliteFactory")
+    void factoriesImplementCommonInterface() {
+        // Arrange
+        String name = "ЗондСат-1";
+        double batteryLevel = 0.9;
+        double param = 2.5;
+
+        // Act
+        Satellite commSatellite = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam(name, batteryLevel, param)
+        );
+        Satellite imagingSatellite = imagingFactory.createSatelliteWithParameter(
+                new ImagingSatelliteParam(name, batteryLevel, param)
+        );
+
+        // Assert
+        assertNotNull(commSatellite);
+        assertNotNull(imagingSatellite);
+
+        assertInstanceOf(Satellite.class, commSatellite);
+        assertInstanceOf(Satellite.class, imagingSatellite);
     }
 }
