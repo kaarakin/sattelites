@@ -1,6 +1,7 @@
 package org.example.services;
 
 import lombok.RequiredArgsConstructor;
+import org.example.aop.LogExecutionTime;
 import org.example.domains.requests.AddSatelliteRequest;
 import org.example.domains.requests.MissionRequest;
 import org.example.domains.satellites.Satellite;
@@ -14,6 +15,7 @@ public class SpaceOperationCenterService {
     private final ConstellationService constellationService;
     private final SatelliteService satelliteService;
 
+    @LogExecutionTime
     public void addSatellite(AddSatelliteRequest request) {
         try {
             constellationService.showConstellationStatus(request.constellationName());
@@ -27,6 +29,7 @@ public class SpaceOperationCenterService {
         }
     }
 
+    @LogExecutionTime
     public void executeMission(MissionRequest request) {
         switch (request.targetType()) {
             case CONSTELLATION -> {
@@ -45,6 +48,7 @@ public class SpaceOperationCenterService {
         }
     }
 
+    @LogExecutionTime
     public String getSystemOverview() {
         var allConstellations = constellationService.getAllConstellations();
         StringBuilder sb = new StringBuilder("=== СИСТЕМНАЯ СВОДКА ===\n");
