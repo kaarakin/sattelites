@@ -7,7 +7,7 @@ import org.example.factory.SatelliteFactory;
 import org.example.factory.impl.CommunicationSatelliteFactory;
 import org.example.factory.impl.ImagingSatelliteFactory;
 import org.example.repository.ConstellationRepository;
-import org.example.services.SpaceOperationCenterService;
+import org.example.services.ConstellationService;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -22,7 +22,7 @@ public class SatelliteApplication {
         ConfigurableApplicationContext context = SpringApplication.run(SatelliteApplication.class, args);
 
         ConstellationRepository constellationRepository = context.getBean(ConstellationRepository.class);
-        SpaceOperationCenterService operationCenter = context.getBean(SpaceOperationCenterService.class);
+        ConstellationService operationCenter = context.getBean(ConstellationService.class);
 
         SatelliteFactory communicationFactory = context.getBean(CommunicationSatelliteFactory.class);
         SatelliteFactory imagingFactory = context.getBean(ImagingSatelliteFactory.class);
