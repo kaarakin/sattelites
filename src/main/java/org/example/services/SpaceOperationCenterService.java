@@ -64,4 +64,19 @@ public class SpaceOperationCenterService {
         });
         return sb.toString();
     }
+
+    @LogExecutionTime
+    public void decommissionSatellite(String constellationName, String satelliteName) {
+        var constellation = constellationService.getConstellation(constellationName);
+
+        Satellite satellite = constellation.getSatellites().stream()
+                .filter(s -> s.getName().equals(satelliteName))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException(
+                        "Спутник не найден: " + satelliteName));
+
+        satellite.deactivate();
+
+        constellationService.removeSatelliteFromConstellation(constellationName, satelliteName);
+    }
 }

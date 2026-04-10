@@ -58,4 +58,11 @@ public class ConstellationService {
     public Map<String, SatelliteConstellation> getAllConstellations() {
         return repository.getAllConstellations();
     }
+
+    public void removeSatelliteFromConstellation(String constellationName, String satelliteName) {
+        var constellation = getConstellation(constellationName);
+
+        constellation.getSatellites()
+                .removeIf(s -> s.getName().equals(satelliteName));
+    }
 }
